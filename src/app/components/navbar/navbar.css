@@ -1,0 +1,44 @@
+/* 🌑 Navbar Dark Elegant Style */
+.navbar {
+  background: linear-gradient(90deg, #1e1e2f, #2c2c54);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+.navbar-brand {
+  color: #fff !important;
+  font-size: 1.4rem;
+  letter-spacing: 0.5px;
+  transition: color 0.3s ease;
+}
+
+.navbar-brand:hover {
+  color: #74b9ff !important;
+}
+
+.navbar-nav .nav-link {
+  color: #dcdde1 !important;
+  font-weight: 500;
+  transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active-link {
+  color: #74b9ff !important;
+  transform: translateY(-2px);
+}
+
+.navbar-toggler {
+  color: #74b9ff;
+}
+
+.badge {
+  background: #ff4757 !important;
+  color: white !important;
+  box-shadow: 0 0 6px rgba(255, 71, 87, 0.7);
+}
+
+body {
+  background-color: #121212;
+  color: #f1f1f1;
+  font-family: 'Poppins', sans-serif;
+}

@@ -1,0 +1,37 @@
+<div class="container my-4">
+  <h3>Shopping cart</h3>
+
+  <div *ngIf="cart$ | async as items">
+    <div *ngIf="items.length === 0" class="alert alert-info">Empty cart</div>
+
+    <div *ngIf="items.length > 0">
+      <div *ngFor="let it of items" class="d-flex align-items-center gap-3 mb-3 border rounded p-2">
+        <img [src]="it.product.thumbnail" style="width: 80px; height: 80px; object-fit: cover" />
+        <div class="flex-grow-1">
+          <div>{{ it.product.title }}</div>
+          <div class="text-muted small">{{ it.product.brand }}</div>
+          <div>Price: {{ it.product.price | currency }}</div>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn btn-sm btn-outline-secondary" (click)="dec(it)">-</button>
+          <div>{{ it.qty }}</div>
+          <button
+            class="btn btn-sm btn-outline-secondary"
+            (click)="inc(it)"
+            [disabled]="it.qty >= it.product.stock"
+          >
+            +
+          </button>
+        </div>
+        <div>
+          <button class="btn btn-sm btn-danger" (click)="remove(it.product.id)">Remove</button>
+        </div>
+      </div>
+
+      <div class="text-end mt-3">
+        <button class="btn btn-outline-danger me-2" (click)="clear()">Clear Cart</button>
+        <button class="btn btn-success" routerLink="/checkout">Checkout</button>
+      </div>
+    </div>
+  </div>
+</div>
